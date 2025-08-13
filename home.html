@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theo sa Bahay - Home</title>
+<link rel="stylesheet" href="styles/home.css">
+<style>
+  :root {
+    --primary: #834d35;
+    --white: #ffffff;
+    --text-dark: #2c2c2c;
+    --text-light: #555;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--white);
+  }
+
+/* Navbar */
+nav {
+  position: fixed;        /* FIXED on top */
+  top: 0;                 /* sticks to top */
+  left: 0;
+  width: 100%;            /* full width */
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;          /* stays above all content */
+  background-color: var(--white);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* Left side: logo + brand */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  height: 35px;
+  width: auto;
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.brand .light-text {
+  font-weight: normal;
+  color: var(--text-light);
+}
+
+/* Center links */
+.nav-center {
+  position: absolute;     /* centered horizontally */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+}
+
+.nav-center a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-center a:hover {
+  color: var(--primary);
+}
+.nav-center a.active {
+  color: var(--primary);
+  font-weight: bold;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 2px;
+}
+
+
+/* Burger menu for mobile */
+.burger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.burger span {
+  height: 3px;
+  width: 22px;
+  background: var(--text-dark);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .nav-center {
+    position: static;      /* absolute removed on mobile */
+    transform: none;
+    display: none;
+    flex-direction: column;
+    background: var(--white);
+    padding: 10px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    width: 100%;
+  }
+  .nav-center.active {
+    display: flex;
+  }
+  .burger {
+    display: flex;
+  }
+}
+
+  /* Hero - full width image */
+  .hero {
+    margin-top: 60px;
+    height: 40vh;
+    background: url('https://picsum.photos/1920/1080?blur=2') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+  .hero h1 {
+    color: var(--white);
+    font-size: 2rem;
+    max-width: 800px;
+    background: rgba(0,0,0,0.4);
+    padding: 15px 25px;
+  }
+
+  /* Blog layout - centered at 75% width */
+  .blog-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+  }
+  .blog-container {
+    width: 75%;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+  }
+
+  /* Post styles */
+  .post {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 0;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+  }
+  .post img {
+    width: 100%;
+    border-radius: 0;
+    margin-bottom: 15px;
+  }
+  .post h2 {
+    margin-top: 0;
+    color: var(--primary);
+  }
+  .post p {
+    color: var(--text-light);
+  }
+
+  /* Sidebar */
+  .sidebar, .past-posts {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+  }
+  .sidebar h3, .past-posts h3 {
+    color: var(--primary);
+    border-bottom: 2px solid #f1f1f1;
+    padding-bottom: 5px;
+  }
+  .past-posts ul, .sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .past-posts li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .past-posts li:last-child {
+    border-bottom: none;
+  }
+  .past-posts a {
+    text-decoration: none;
+    color: var(--text-dark);
+  }
+  .past-posts a:hover {
+    color: var(--primary);
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .blog-container {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Footer */
+  footer {
+    background-color: var(--white);
+    color: black;
+    text-align: center;
+    padding: 1px 10px;
+    margin-top: 30px;
+  }
+
+  .footer-container {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-left">
+    <img src="tsb-logo.png" alt="Theo sa Bahay Logo" class="logo">
+    <span class="brand">
+      THEO <span class="light-text">sa Bahay</span>
+    </span>
+  </div>
+
+  <div class="nav-center" id="navLinks">
+    <a href="home.html" class="active">Home</a>
+    <a href="contact.html">Messages</a>
+    <a href="event.html">Events</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="nav-right">
+    <div class="burger" id="burgerMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>THEO sa Bahay</h1>
+</div>
+
+<!-- Blog Section -->
+<div class="blog-wrapper">
+  <div class="blog-container">
+    <div id="posts-container"></div>
+
+    <div>
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <h3>About Us</h3>
+        <p>We are a community of believers meeting wherever God calls us, sharing faith, hope, and love.</p>
+
+        <h3>Upcoming Events</h3>
+        <ul>
+          <li>Home Fellowship – August 20</li>
+          <li>Community Worship – Sept 3</li>
+          <li>Bible Study – Every Wednesday</li>
+        </ul>
+      </div>
+
+      <!-- Past posts -->
+      <div class="past-posts" id="past-posts">
+        <h3>Past Messages</h3>
+        <ul></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <p>&copy; 2025 Theo sa Bahay. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Burger menu toggle
+  const burger = document.getElementById('burgerMenu');
+  const navLinks = document.getElementById('navLinks');
+
+  burger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    burger.classList.toggle('open');
+  });
+
+  // Posts
+  const posts = Array.from({ length: 15 }, (_, i) => ({
+    title: `Message #${i + 1}`,
+    img: `https://picsum.photos/800/40${i % 10}`,
+    excerpt: `This is a devotional message or announcement for the church community, number ${i + 1}.`,
+    link: "#"
+  }));
+
+  const latestPosts = posts.slice(0, 5).map(p => `
+    <div class="post">
+      <img src="${p.img}" alt="">
+      <h2>${p.title}</h2>
+      <p>${p.excerpt}</p>
+    </div>
+  `).join('');
+  document.getElementById('posts-container').innerHTML = latestPosts;
+
+  const olderPosts = posts.slice(5).map(p => `
+    <li><a href="${p.link}">${p.title}</a></li>
+  `).join('');
+  document.querySelector('#past-posts ul').innerHTML = olderPosts;
+</script>
+
+</body>
+</html>

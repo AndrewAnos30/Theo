@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown to Event</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 40px 20px;
+        background-color: gray;
+        overflow: hidden;
+    }
+
+    .poster {
+        max-width: 600px; /* Adjust the size of the image */
+        width: 100%;
+        height: auto;
+        margin: 0;
+
+    }
+
+    .countdown {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #4F1713;
+        background-color: #fff;
+        padding: 15px 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    .countdown span {
+        display: inline-block;
+        min-width: 60px;
+    }
+
+    @media(max-width: 600px){
+        .countdown {
+            font-size: 2rem;
+            padding: 12px 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- Poster Image -->
+    <img src="invitation.png" alt="Event Poster" class="poster">
+
+    <!-- Countdown Timer -->
+    <div class="countdown" id="countdown">Loading countdown...</div>
+
+<script>
+    const targetDate = new Date("August 24, 2025 15:00:00").getTime();
+
+    const countdown = setInterval(() => {
+        const now = new Date();
+
+        // Check if today is August 24, 2025
+        if (
+            now.getFullYear() === 2025 &&
+            now.getMonth() === 7 && // August = 7
+            now.getDate() === 24
+        ) {
+            clearInterval(countdown);
+            document.getElementById("countdown").innerHTML = "🎉 Happy Event Day! 🎉";
+            return;
+        }
+
+        const distance = targetDate - now.getTime();
+
+        if (distance < 0) {
+            clearInterval(countdown);
+            document.getElementById("countdown").innerHTML = "The event has started!";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            `<span>${days}d</span> : 
+             <span>${hours}h</span> : 
+             <span>${minutes}m</span> : 
+             <span>${seconds}s</span>`;
+    }, 1000);
+</script>
+
+</body>
+</html>

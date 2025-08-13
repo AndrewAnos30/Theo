@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Theo sa Bahay</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f9f9f9;
+    color: #000;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Container for whole content */
+  .page-wrapper {
+    width: 75%;
+  }
+
+  /* Navbar */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    z-index: 1000;
+  }
+  nav ul {
+    margin: 0;
+    padding: 0 30px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+  nav li {
+    display: inline;
+  }
+  nav a {
+    display: block;
+    padding: 15px 0;
+    font-weight: 600;
+    color: #000;
+    text-decoration: none;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover {
+    color: #555;
+    border-bottom: 2px solid #000;
+  }
+
+  /* Page layout */
+  .contact-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    padding: 100px 0 40px;
+  }
+
+  /* Contact "post" style */
+  .post {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+  }
+  .post h2 { margin-top: 0; color: #000; }
+  .post p { color: #333; }
+
+  .email-button {
+    display: inline-block;
+    background: #000;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  .email-button:hover {
+    background: #333;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+    height: fit-content;
+  }
+  .sidebar h3 { color: #000; }
+  .sidebar ul {
+    list-style: none;
+    padding: 0;
+  }
+  .sidebar li {
+    margin-bottom: 10px;
+    padding: 8px;
+    background: #f5f5f5;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    color: #000;
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .page-wrapper {
+      width: 95%;
+    }
+    .contact-container { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#">Messages</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="contact-container">
+    <!-- Contact Information -->
+    <div class="post">
+      <h2>Contact Our Ministry</h2>
+      <p>We would love to hear from you! If you have questions, prayer requests, or would like to partner with us, please reach out.</p>
+      <p><strong>Email:</strong> contact@theosabahay.org</p>
+      <p><strong>Phone:</strong> (123) 456-7890</p>
+      <p><strong>Address:</strong> 123 Fellowship St, City, Country</p>
+
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@theosabahay.org" target="_blank" class="email-button">
+        Send us a message on Gmail
+      </a>
+    </div>
+
+    <!-- Upcoming Events Sidebar -->
+    <div class="sidebar">
+      <h3>Upcoming Events</h3>
+      <ul>
+        <li>Aug 25 – Community Worship Night</li>
+        <li>Sep 2 – Youth Fellowship Gathering</li>
+        <li>Sep 10 – Prayer and Fasting</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

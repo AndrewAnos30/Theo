@@ -1,0 +1,78 @@
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Logo inside a circle - bigger size */
+  #logo {
+    position: absolute;
+    top: -300px; /* moved higher for bigger drop */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px; /* bigger */
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    padding: 12px;
+    z-index: 2;
+    animation:
+      dropStraight 1s linear forwards,
+      moveLeft 0.6s linear forwards 2s;
+  }
+
+  /* Organization name text stacked - bigger font */
+  #splash-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: left;
+    line-height: 1.2;
+    opacity: 0;
+    z-index: 1;
+    animation: textPop 0.9s ease forwards 2.6s;
+  }
+
+  /* First line (THEO) */
+  #splash-text .main {
+    display: block;
+    font-size: 3.2rem; /* bigger */
+    font-weight: 800;
+    color: #3e2723;
+    letter-spacing: 3px;
+  }
+
+  /* Second line (sa Bahay) */
+  #splash-text .sub {
+    display: block;
+    font-size: 2rem; /* bigger */
+    font-weight: 500;
+    color: #3e2723;
+    letter-spacing: 2px;
+  }
+
+  /* Animations */
+  @keyframes dropStraight {
+    from { top: -300px; transform: translateX(-50%); }
+    to   { top: 50%; transform: translate(-50%, -50%); }
+  }
+
+  @keyframes moveLeft {
+    from { left: 50%; transform: translate(-50%, -50%); }
+    to   { left: 46%; transform: translate(-50%, -50%); }
+  }
+
+  @keyframes textPop {
+    from { left: 50%; opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
+    to   { left: 58%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }

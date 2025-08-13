@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event - Worship Night</title>
+<style>
+  :root {
+    --primary: #faede5;
+    --accent: #834d35;
+    --white: #ffffff;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--primary);
+    color: #333;
+  }
+
+  /* Navbar */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 30px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    gap: 15px;
+  }
+  nav.transparent { background-color: transparent; color: white; }
+  nav.solid { background-color: var(--white); color: #333; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  nav a { text-decoration: none; color: inherit; font-weight: bold; }
+
+  /* Hero */
+  .hero {
+    height: 30vh; /* Same as home page */
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+  .hero h1 {
+    color: white;
+    font-size: 2rem;
+    max-width: 800px;
+    background: rgba(0,0,0,0.4);
+    padding: 15px 25px;
+    border-radius: 8px;
+  }
+
+  /* Event content */
+  .event-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  .event-meta {
+    margin-bottom: 20px;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  .event-description {
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 30px;
+  }
+
+  /* Gallery Slider */
+  .gallery-slider {
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+
+  .gallery-track {
+    display: flex;
+    transition: transform 0.4s ease;
+  }
+
+  .gallery-track img {
+    min-width: calc(25% - 10px);
+    margin-right: 10px;
+    border-radius: 8px;
+    object-fit: cover;
+    height: 150px;
+  }
+
+  .slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--accent);
+    border: none;
+    color: var(--white);
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+  }
+  .slide-btn:hover { opacity: 1; }
+  .slide-btn.prev { left: 10px; }
+  .slide-btn.next { right: 10px; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .gallery-track img { min-width: calc(50% - 10px); }
+  }
+  @media (max-width: 500px) {
+    .gallery-track img { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="transparent" id="navbar">
+  <a href="#">Home</a>
+  <a href="#">Messages</a>
+  <a href="#">Events</a>
+  <a href="#">Contact</a>
+</nav>
+
+<div class="hero" style="background-image: url('https://picsum.photos/1920/1080?blur=2');">
+  <h1>Worship Night 2025</h1>
+</div>
+
+<div class="event-container">
+  <div class="event-meta">📅 February 10, 2025 — 6:00 PM | Guest Speaker: John Smith</div>
+  <div class="event-description">
+    Join us for an evening of worship, prayer, and fellowship as we gather to lift our voices and hearts to God.
+    This event will feature uplifting music, testimonies, and a special message from our guest speaker.
+  </div>
+
+  <!-- Gallery Slider -->
+  <div class="gallery-slider">
+    <button class="slide-btn prev">&#10094;</button>
+    <div class="gallery-track">
+      <img src="https://picsum.photos/400/300?1" alt="Event Photo 1">
+      <img src="https://picsum.photos/400/300?2" alt="Event Photo 2">
+      <img src="https://picsum.photos/400/300?3" alt="Event Photo 3">
+      <img src="https://picsum.photos/400/300?4" alt="Event Photo 4">
+      <img src="https://picsum.photos/400/300?5" alt="Event Photo 5">
+      <img src="https://picsum.photos/400/300?6" alt="Event Photo 6">
+    </div>
+    <button class="slide-btn next">&#10095;</button>
+  </div>
+</div>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const heroHeight = document.querySelector('.hero').offsetHeight;
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > heroHeight - navbar.offsetHeight) {
+      navbar.classList.remove('transparent');
+      navbar.classList.add('solid');
+    } else {
+      navbar.classList.add('transparent');
+      navbar.classList.remove('solid');
+    }
+  });
+
+  // Slider script
+  const track = document.querySelector('.gallery-track');
+  const prevBtn = document.querySelector('.slide-btn.prev');
+  const nextBtn = document.querySelector('.slide-btn.next');
+
+  let currentIndex = 0;
+  const visibleImages = 4;
+  const totalImages = document.querySelectorAll('.gallery-track img').length;
+
+  function updateSlider() {
+    const slideWidth = track.querySelector('img').offsetWidth + 10; // image + margin
+    track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (currentIndex < totalImages - visibleImages) {
+      currentIndex++;
+      updateSlider();
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateSlider();
+    }
+  });
+
+  window.addEventListener('resize', updateSlider);
+</script>
+
+</body>
+</html>
